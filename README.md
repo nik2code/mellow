@@ -51,14 +51,14 @@ The roadmap is generated from [plan.md](plan.md) and the automated gate checks i
 | Phase | | Status | Progress | Est. |
 |---|---|---|---|---|
 | 0 | Environment and scaffolding | ✅ Done | 3/3 checks · 3/3 gate | 2 h |
-| 1 | **Tokenizer and data pipeline** | 🚧 In progress | 5/6 checks · 0/4 gate | 4 h |
+| 1 | **Tokenizer and data pipeline** | 🚧 In progress | 6/6 checks · 0/4 gate | 4 h |
 | 2 | Attention core <sub>critical path, review gate</sub> | ⏳ Not started | 0/3 checks · 0/5 gate | 6 h |
 | 3 | Transformer block | ⏳ Not started | 0/2 checks · 0/3 gate | 4 h |
 | 4 | GPT assembly and sanity checks | ⏳ Not started | 0/2 checks · 0/4 gate | 4 h |
 | 5 | Training infrastructure <sub>critical path, review gate</sub> | ⏳ Not started | 0/2 checks · 0/4 gate | 5 h |
 | 6 | Training runs and experiments | ⏳ Not started | 0/2 checks · 0/3 gate | 6 h |
 | 7 | Generation and interface | ⏳ Not started | 0/3 checks · 0/3 gate | 4 h |
-| 8 | Documentation, polish, DoD audit | ⏳ Not started | 2/8 checks · 0/2 gate | 4 h |
+| 8 | Documentation, polish, DoD audit | ⏳ Not started | 3/8 checks · 0/2 gate | 4 h |
 | 9 | Stretch goals | 💤 Optional | after v1.0 | — |
 
 ### Current phase: 1 — Tokenizer and data pipeline
@@ -72,7 +72,7 @@ The roadmap is generated from [plan.md](plan.md) and the automated gate checks i
 | exists: scripts/prepare_data.py | ✅ pass |  |
 | exists: data/processed/train.bin, data/processed/val.bin | ✅ pass |  |
 | vocab_size == 65 | ✅ pass | vocab_size=65 |
-| doc complete: docs/01-tokenization.md | ⏳ pending | not written |
+| doc complete: docs/01-tokenization.md | ✅ pass |  |
 | Decoded random batch reads as Shakespeare | 🙋 human |  |
 | ruff lint clean | ✅ pass | All checks passed! |
 
