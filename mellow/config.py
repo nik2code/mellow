@@ -17,9 +17,7 @@ class GPTConfig:
 
     def __post_init__(self) -> None:
         if self.n_embd % self.n_head != 0:
-            raise ValueError(
-                f"n_embd ({self.n_embd}) must be divisible by n_head ({self.n_head})"
-            )
+            raise ValueError(f"n_embd ({self.n_embd}) must be divisible by n_head ({self.n_head})")
 
     @property
     def head_size(self) -> int:
@@ -52,6 +50,6 @@ def get_model_config(name: str, **overrides) -> GPTConfig:
     """Return a preset by name, optionally overriding fields (e.g. vocab_size)."""
     try:
         cfg = MODEL_PRESETS[name]
-    except KeyError:
-        raise ValueError(f"unknown preset {name!r}; choose from {list(MODEL_PRESETS)}")
+    except KeyError as err:
+        raise ValueError(f"unknown preset {name!r}; choose from {list(MODEL_PRESETS)}") from err
     return replace(cfg, **overrides)
