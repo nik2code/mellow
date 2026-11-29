@@ -30,15 +30,90 @@ Training (Phase 5), text generation (Phase 7) and the 3D visualiser (§8.6 of th
 | [CLAUDE.md](CLAUDE.md) | Rules and skills for AI coding agents |
 | [docs/](docs/) | Per-stage explanations: intuition, maths, code map, visual |
 
-## Development
+## Scripts
 
-```bash
-make check        # lint + fast tests (run before every commit)
-make fmt          # format + autofix
-make test-all     # include slow and MPS tests
-make roadmap      # refresh the roadmap below from plan.md + live checks
-uv run python scripts/check_gate.py --phase 1   # detailed gate status for one phase
-```
+Run everything from the repo root. `make help` lists every `make` target. Each Python script also takes `--help`.
+
+### Setup
+
+| Command | What it does |
+|---|---|
+| `make install` (= `uv sync`) | Create `.venv` with Python 3.12 and the locked dependencies from `uv.lock` |
+| `uv add <pkg>` / `uv add --dev <pkg>` | Add a dependency. Never use `pip install` |
+
+### Data
+
+| Command | What it does |
+|---|---|
+| `make data` (= `uv run python -m scripts.prepare_data`) | Download Tiny Shakespeare to `data/raw/`, encode it, split 90/10, write `train.bin`, `val.bin` and `meta.json` to `data/processed/`. Skips the download if the file is cached |
+| `… prepare_data --val-fraction 0.2` | Use a different validation share |
+| `… prepare_data --url <url> --raw <file> --out-dir <dir>` | Prepare a different text corpus or write elsewhere |
+
+Script: [scripts/prepare_data.py](scripts/prepare_data.py)
+
+### Quality checks
+
+| Command | What it does |
+|---|---|
+| `make check` | Lint + fast tests. **Run before every commit**; CI runs the same |
+| `make fmt` | Auto-format and auto-fix lint issues (ruff) |
+| `make lint` | Check lint and formatting without changing files |
+| `make test` | Fast tests (skips tests marked `slow`) |
+| `make test-all` | Every test, including `slow` and MPS-only ones |
+| `uv run pytest tests/test_data.py` | One test file; add `-k <name>` for one test |
+| `MELLOW_DEVICE=cpu uv run pytest` | Force CPU, to cross-check MPS results |
+
+### Visualisation
+
+| Command | What it does |
+|---|---|
+| `make figures` (= `uv run python -m scripts.make_figures`) | Regenerate every docs figure in `docs/figures/` from real data |
+| `… make_figures --stage 1` | Only one stage's figures (stage 1: tokenization) |
+
+Script: [scripts/make_figures.py](scripts/make_figures.py) · plotting functions: [mellow/viz/](mellow/viz/) · to view one, open `docs/0N-*.md` in VS Code and press **Cmd+Shift+V**
+
+### Progress tracking
+
+| Command | What it does |
+|---|---|
+| `uv run python scripts/check_gate.py --all` | One-line status for every phase |
+| `make gate PHASE=1` (= `check_gate.py --phase 1`) | Every gate check for one phase: ✅ pass, ❌ fail, ⏳ pending, 🙋 needs a human |
+| `make roadmap` | Rebuild the **Roadmap** section below from `plan.md` and the live checks |
+| `uv run python scripts/update_roadmap.py --check` | Exit 1 if the README roadmap is out of date |
+
+Scripts: [scripts/check_gate.py](scripts/check_gate.py), [scripts/update_roadmap.py](scripts/update_roadmap.py)
+
+### AI agent workflow (Claude Code slash commands)
+
+| Command | What it does |
+|---|---|
+| `/next` | Do the next single step of the plan, then stop for you to review and commit |
+| `/explain-concept <topic>` | Explain a concept before building it: intuition, maths, a worked example, check questions |
+| `/implement-component <name>` | Build one component: tests first, then code and docs |
+| `/review-component <file>` | Independent, report-only review (required for critical components) |
+| `/add-visual <stage>` | Add a docs figure or a 3D scene layer from real tensors |
+| `/phase-gate <N>` | Verify a phase's gate and tick only what passed |
+| `/run-experiment <desc>` | Start, monitor and record a training run |
+| `/debug-training <symptom>` | Work through loss, NaN or test failures systematically |
+
+Definitions: [.claude/skills/](.claude/skills/). Agents never commit; they propose a message for you.
+
+### Coming in later phases
+
+| Command | Phase |
+|---|---|
+| `uv run python -m mellow.train --config {debug,small,base}` | 5: training loop, checkpoints, resume |
+| `uv run python scripts/plot_loss.py runs/<run>` | 5: loss curves |
+| `uv run python scripts/chat.py --ckpt checkpoints/base_best.pt --prompt "ROMEO:"` | 7: text generation |
+| `uv run python -m mellow.server` → http://127.0.0.1:8000 | 8.6: real-time 3D visualiser |
+
+### Environment variables and troubleshooting
+
+| Variable / fix | Effect |
+|---|---|
+| `MELLOW_DEVICE=cpu` (or `mps`) | Override automatic device selection |
+| `PYTORCH_ENABLE_MPS_FALLBACK=1` | Let unsupported MPS ops fall back to CPU |
+| `ModuleNotFoundError: No module named 'mellow'` | macOS hid the `.venv` files; run `chflags -R nohidden .venv` |
 
 ## Roadmap
 

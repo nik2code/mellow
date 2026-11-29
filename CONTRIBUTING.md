@@ -140,7 +140,7 @@ If a rule here conflicts with a direct instruction for a specific task, follow t
   4. **Visual:** a figure from `docs/figures/` with a 2–3 sentence caption (plan.md §8.5)
   5. **Gotchas:** what went wrong or what was surprising
 - Docstrings explain *why*. The code shows *what*.
-- Update the README whenever a user-facing command changes.
+- Update the README whenever a user-facing command changes. Every `scripts/*.py` and every `make` target must be listed in the README **Scripts** section, under its category. `tests/test_readme.py` enforces this in CI.
 - The README **Roadmap** section is generated. Run `make roadmap` after each step and never edit it by hand; it's rebuilt from `plan.md` and `scripts/check_gate.py`.
 
 ---
