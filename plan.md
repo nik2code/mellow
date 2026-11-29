@@ -35,6 +35,7 @@ This file is the source of truth for every AI coding agent (Claude Code, Codex, 
 4. **Get an independent review of the critical parts.** Attention, masking, loss and the training loop get a second-agent review before they count as done.
 5. **Commit small and often.** Make one commit per component that passes its tests.
 6. **Write down what you learned** in `docs/` after each component.
+7. **Follow the engineering standards** in [CONTRIBUTING.md](CONTRIBUTING.md) (branching, commits, code style, testing, reviews), and use the workflow skills in `.claude/skills/` (listed in [CLAUDE.md](CLAUDE.md)).
 
 ### Per-component cycle
 
