@@ -52,5 +52,5 @@ Once the cause is found:
 1. Write a **regression test** that fails without the fix.
 2. Fix the problem.
 3. Run `make check`.
-4. Commit as `fix(<scope>): …`.
+4. Don't commit. Propose `fix(<scope>): …` as the commit message for the user to use.
 5. Add the cause to the Gotchas section of the component's doc page.
