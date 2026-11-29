@@ -53,6 +53,7 @@ Then **inspect real outputs**: print shapes and a few values on a tiny input, an
 ## 5. Docs and visual
 
 - Update `docs/0N-*.md` using the five-part structure in CONTRIBUTING §5.
+- If you added a script, `make` target or command, add it to the README **Scripts** section under the right category (`tests/test_readme.py` fails otherwise). Move commands out of "Coming in later phases" once they exist.
 - Make the component's Core visual from plan.md §8.5 with the `add-visual` skill. If it belongs in a later step, note that in the PR.
 
 ## 6. Finish
