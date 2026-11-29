@@ -57,7 +57,7 @@ Then **inspect real outputs**: print shapes and a few values on a tiny input, an
 
 ## 6. Finish
 
-1. Tick the component's checkbox in `plan.md`.
+1. Tick the component's checkbox in `plan.md`, then run `make roadmap` to refresh the README roadmap.
 2. **Don't commit or stage anything.** Show `git status --short`, and propose a Conventional Commit message ending with the attribution trailer, e.g. `feat(attention): add causal mask`. The user commits.
 3. Report to the user:
    - what was built, as links to the files

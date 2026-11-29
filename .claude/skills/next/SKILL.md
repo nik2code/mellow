@@ -37,7 +37,7 @@ Tell the user, in about 3 lines: **"Phase N, step M: <step>"**, why it's next, a
 
 ## 4. Stop and hand back
 
-End with:
+First run `make roadmap` (it refreshes the README roadmap; include README.md in the files to commit). Then end with:
 - what was done, with file links
 - `make check` result
 - `git status --short`, plus a **proposed commit message**

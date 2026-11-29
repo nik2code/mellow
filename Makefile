@@ -1,5 +1,5 @@
 SHELL := /bin/bash
-.PHONY: install fmt lint test test-all check
+.PHONY: install fmt lint test test-all check roadmap
 
 install:   ## install deps into .venv
 	uv sync
@@ -19,3 +19,6 @@ test-all:  ## all tests incl. slow and MPS
 	uv run pytest -m "slow or not slow"
 
 check: lint test  ## run before every commit
+
+roadmap:   ## regenerate the README roadmap from plan.md + gate checks
+	uv run python scripts/update_roadmap.py
