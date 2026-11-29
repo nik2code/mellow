@@ -169,7 +169,7 @@ Default training hyperparameters (`base`):
 **Tasks**
 - [x] Set up the project: repo, `pyproject.toml`, `pytest`, device helper (`mps`/`cpu`), seeding
 - [x] `CharTokenizer` with `encode`/`decode`, where `decode(encode(s)) == s`
-- [ ] `prepare_data.py`: download, encode, write `train.bin`/`val.bin`
+- [x] `prepare_data.py`: download, encode, write `train.bin`/`val.bin`
 - [ ] `get_batch(split)` returns `x, y` of shape `(B, T)`, with `y` being `x` shifted by one
 - [ ] Token embedding + learned positional embedding producing `(B, T, C)`
 - [ ] Standalone **single-head** self-attention in plain PyTorch, verified by hand on a 3×3 example
