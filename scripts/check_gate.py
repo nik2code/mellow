@@ -30,6 +30,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 PASS, FAIL, PENDING, HUMAN = "PASS", "FAIL", "PENDING", "HUMAN"
+# Checks that pass trivially before any code exists; excluded from progress counts.
+GENERIC_CHECKS = {"ruff lint clean", "no forbidden modules in mellow/"}
 ICON = {PASS: "✅", FAIL: "❌", PENDING: "⏳", HUMAN: "🙋"}
 
 
@@ -318,7 +320,7 @@ def main() -> int:
         print()
         for p, (title, _) in PHASES.items():
             res = run_phase(p, quiet=True)
-            auto = [r for r in res if r.status != HUMAN]
+            auto = [r for r in res if r.status != HUMAN and r.name not in GENERIC_CHECKS]
             n_pass = sum(r.status == PASS for r in auto)
             if n_pass == len(auto):
                 icon = ICON[PASS]

@@ -25,6 +25,7 @@ make test       # fast tests
 make test-all   # including slow + MPS tests
 uv add <pkg>    # add a dependency (never pip install)
 uv run python scripts/check_gate.py --phase N   # automated gate checks (--all for an overview)
+make roadmap    # refresh the README roadmap; run after every step
 ```
 
 If `import mellow` fails with `ModuleNotFoundError`, macOS has hidden the `.venv` files. Run `chflags -R nohidden .venv`.

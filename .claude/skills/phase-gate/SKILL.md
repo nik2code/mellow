@@ -24,7 +24,7 @@ A gate is binary. Tick a box only after verifying it in this session.
    | Review findings resolved | ❌ | No review yet; run `review-component` |
    | Can derive softmax(QKᵀ/√d)V | 🙋 needs human | — |
 
-5. **Update plan.md:** tick only the ✅ boxes. Don't commit; propose `docs(plan): phase N gate progress` for the user to commit.
+5. **Update plan.md:** tick only the ✅ boxes, then run `make roadmap` so README.md shows the new status. Don't commit; propose `docs(plan): phase N gate progress` for the user to commit.
 6. **Verdict:**
    - **Pass:** suggest merging `develop` into `main` and tagging it (`v0.<N>`), but don't do it without asking. Then name the first step of the next phase.
    - **Fail:** list the blockers in order. For a technical failure, point to the `debug-training` skill or the plan's §8.4 table.
