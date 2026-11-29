@@ -168,7 +168,7 @@ Default training hyperparameters (`base`):
 
 **Tasks**
 - [x] Set up the project: repo, `pyproject.toml`, `pytest`, device helper (`mps`/`cpu`), seeding
-- [ ] `CharTokenizer` with `encode`/`decode`, where `decode(encode(s)) == s`
+- [x] `CharTokenizer` with `encode`/`decode`, where `decode(encode(s)) == s`
 - [ ] `prepare_data.py`: download, encode, write `train.bin`/`val.bin`
 - [ ] `get_batch(split)` returns `x, y` of shape `(B, T)`, with `y` being `x` shifted by one
 - [ ] Token embedding + learned positional embedding producing `(B, T, C)`
@@ -614,7 +614,7 @@ Controls: orbit, zoom and pan the camera; focus on one layer or head (dimming th
 
 ## 9. Acceptance criteria (definition of done)
 
-- [ ] Tokenizer implemented and tested
+- [x] Tokenizer implemented and tested
 - [ ] Token and positional embeddings implemented
 - [ ] Self-attention implemented from scratch
 - [ ] Causal masking verified by test
