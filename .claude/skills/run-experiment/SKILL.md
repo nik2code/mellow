@@ -9,7 +9,7 @@ description: Start, monitor and record a mellow training run or experiment (debu
 
 - **Hypothesis.** Write one sentence: "Changing X from a to b will make Y go up/down because …"
 - **One variable.** Pick a baseline run and change exactly one thing from it.
-- **Clean tree.** `git status` should be clean, so the recorded git SHA identifies the exact code that ran. If it isn't clean, commit first or record the run as `dirty`.
+- **Clean tree.** `git status` should be clean, so the recorded git SHA identifies the exact code that ran. If it isn't clean, ask the user to commit first, or record the run as `dirty`. Never commit for them.
 - `make check` passes.
 
 ## 2. Launch
@@ -46,7 +46,7 @@ Never edit code that a running job imports.
    |---|---|---|---|---|---|
 
 3. Paste the most telling sample.
-4. Commit the doc change (not `runs/`): `exp(train): dropout 0.0 vs 0.2 on small`.
+4. Don't commit. Propose a commit message for the user to use on the doc change (not `runs/`), e.g. `exp(train): dropout 0.0 vs 0.2 on small`.
 
 ## 5. Conclusion
 

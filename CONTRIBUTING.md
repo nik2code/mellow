@@ -33,6 +33,7 @@ If a rule here conflicts with a direct instruction for a specific task, follow t
 - Scopes: `tokenizer`, `data`, `attention`, `layers`, `model`, `train`, `generate`, `trace`, `server`, `web`, `viz`, `docs`.
 - Example: `feat(attention): add causal mask via registered tril buffer`.
 - Every commit on `develop` passes the tests. Don't commit "WIP".
+- **The human commits.** AI agents never stage, commit, push, merge or tag. They finish with `make check` passing, show `git status`, and propose a commit message.
 
 ### Pull requests
 

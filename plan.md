@@ -167,8 +167,8 @@ Default training hyperparameters (`base`):
 **Concepts:** tokenization, vocabulary, token embeddings, positional embeddings, matrix operations, Q/K/V, attention scores, softmax.
 
 **Tasks**
-- [ ] Set up the project: repo, `pyproject.toml`, `pytest`, device helper (`mps`/`cpu`), seeding
-- [ ] `CharTokenizer` with `encode`/`decode`, where `decode(encode(s)) == s`
+- [x] Set up the project: repo, `pyproject.toml`, `pytest`, device helper (`mps`/`cpu`), seeding
+- [x] `CharTokenizer` with `encode`/`decode`, where `decode(encode(s)) == s`
 - [ ] `prepare_data.py`: download, encode, write `train.bin`/`val.bin`
 - [ ] `get_batch(split)` returns `x, y` of shape `(B, T)`, with `y` being `x` shifted by one
 - [ ] Token embedding + learned positional embedding producing `(B, T, C)`
@@ -276,9 +276,10 @@ That leaves about 6 hours of the 45-hour budget as buffer, mostly meant for Phas
 6. A smoke test, `tests/test_utils.py`, that asserts the device is valid and seeding is reproducible.
 
 **Gate**
-- [ ] `pytest -q` passes
-- [ ] `python -c "from mellow.utils import get_device; print(get_device())"` prints `mps`
-- [ ] First commit: `chore: project scaffolding`
+- [x] `pytest -q` passes
+- [x] `python -c "from mellow.utils import get_device; print(get_device())"` prints `mps`
+- [x] First commit: `chore: project scaffolding`
+- Deferred to Phase 1: the Phase 0 visuals (pipeline map and an empty 3D scene skeleton, §8.5/§8.6)
 
 ---
 
@@ -613,7 +614,7 @@ Controls: orbit, zoom and pan the camera; focus on one layer or head (dimming th
 
 ## 9. Acceptance criteria (definition of done)
 
-- [ ] Tokenizer implemented and tested
+- [x] Tokenizer implemented and tested
 - [ ] Token and positional embeddings implemented
 - [ ] Self-attention implemented from scratch
 - [ ] Causal masking verified by test

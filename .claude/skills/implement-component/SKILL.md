@@ -1,6 +1,6 @@
 ---
 name: implement-component
-description: Implement one mellow component from plan.md (e.g. tokenizer, causal mask, LayerNorm, training loop) end to end — branch, tests, code, docs, visual, commit — following CONTRIBUTING.md. Use whenever asked to build, add or implement a piece of the GPT.
+description: Implement one mellow component from plan.md (e.g. tokenizer, causal mask, LayerNorm, training loop) end to end — branch, tests, code, docs, visual, proposed commit message — following CONTRIBUTING.md. Use whenever asked to build, add or implement a piece of the GPT.
 ---
 
 # Implement a component
@@ -58,7 +58,7 @@ Then **inspect real outputs**: print shapes and a few values on a tiny input, an
 ## 6. Finish
 
 1. Tick the component's checkbox in `plan.md`.
-2. Commit with a Conventional Commit message, e.g. `feat(attention): add causal mask`, ending with the attribution trailer.
+2. **Don't commit or stage anything.** Show `git status --short`, and propose a Conventional Commit message ending with the attribution trailer, e.g. `feat(attention): add causal mask`. The user commits.
 3. Report to the user:
    - what was built, as links to the files
    - test results (number passed; CPU and MPS)
