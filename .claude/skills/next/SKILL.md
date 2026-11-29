@@ -12,7 +12,7 @@ Do **one** step, then stop. Never chain steps, never commit (CLAUDE.md rule 0).
 1. `git status --short`. If there are **uncommitted changes**, don't start new work. List the changes, propose a Conventional Commit message for them, and ask the user to commit. Then stop.
 2. `git branch --show-current`:
    - on `main`: stop, and ask the user to switch to `develop`.
-   - on a branch whose work is already merged (`git branch -r --merged origin/develop` lists it), or on `develop` itself: plan to create a fresh branch for the step (`feat/p<phase>-<component>`, or `docs/…`/`chore/…`) from `origin/develop`. `git switch -c <name> origin/develop` is allowed; merging and pulling are not.
+   - on a branch whose work is already merged (`git branch -r --merged origin/develop` lists it), or on `develop` itself: plan to create a fresh branch for the step (`feat/p<phase>-<component>`, or `docs/…`/`chore/…`) from `origin/develop`. `git switch --no-track -c <name> origin/develop` is allowed (`--no-track` so a push never lands on `develop`); merging and pulling are not.
 3. Run `make check` and confirm it passes. If it fails, the next step is fixing that: use `debug-training` or fix the lint.
 
 ## 2. Find the position
